@@ -1,3 +1,19 @@
+> [!IMPORTANT]
+> **ToAlign-B — community fork of RustDesk 1.5.5 for Windows**  
+> This repository is a modified distribution of the open-source RustDesk project,
+> licensed under **AGPL-3.0**. It is not an official RustDesk release and is not
+> affiliated with or endorsed by Purslane Tech Pte. Ltd.
+>
+> The Windows build in this fork is **ToAlign-B**, the controlled side of a small
+> remote-assistance service for our own customers. It uses a self-hosted RustDesk
+> relay/rendezvous server, is incoming-only, defaults to English, and uses a
+> software-only video codec profile to keep the download small. The corresponding
+> source, build notes, AGPL license and third-party notices are published here.
+>
+> See [TOALIGN-B.md](TOALIGN-B.md) for the project description and build details,
+> and [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md) for our code-signing policy.
+> Upstream RustDesk documentation below is retained for attribution and reference.
+
 <p align="center">
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •
@@ -179,4 +195,3 @@ Please ensure that you run these commands from the root of the RustDesk reposito
 ![File Transfer](https://github.com/rustdesk/rustdesk/assets/28412477/39511ad3-aa9a-4f8c-8947-1cce286a46ad)
 
 ![TCP Tunneling](https://github.com/rustdesk/rustdesk/assets/28412477/78e8708f-e87e-4570-8373-1360033ea6c5)
-

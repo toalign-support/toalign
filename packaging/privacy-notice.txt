@@ -1,0 +1,19 @@
+ToAlign-B privacy notice
+========================
+
+ToAlign-B is an open-source (AGPL-3.0) remote-assistance client derived from RustDesk 1.5.5.
+
+This client is configured to contact the ToAlign operator's self-hosted rendezvous/relay
+server at 154.194.251.127. To provide remote support, it sends a device ID, public key,
+network address and connection metadata to that server. During a session you authorize,
+screen/input/clipboard/file data needed for the assistance is encrypted and relayed.
+The server keeps basic connection logs for operation and security. ToAlign does not
+sell data or include advertising/third-party analytics.
+
+You may stop the app or uninstall it at any time (Windows Settings > Apps > ToAlign-B,
+or the Start Menu uninstall shortcut). There are no optional analytics features.
+For privacy questions or data requests, contact the support channel through which you
+received the app, or the maintainer through the repository's private contact.
+
+Full privacy notice: docs/PRIVACY.md in the project repository.
+Free code signing (pending approval) provided by SignPath.io, certificate by SignPath Foundation.

@@ -61,3 +61,6 @@ flutter/web/
 # Local git worktrees
 .worktrees/
 flutter/*.sh
+
+# ToAlign release staging (never commit generated binaries)
+/dist/

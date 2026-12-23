@@ -248,17 +248,17 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 class MyTheme {
   MyTheme._();
 
-  static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF0071FF);
-  static const Color accent50 = Color(0x770071FF);
-  static const Color accent80 = Color(0xAA0071FF);
+  static const Color grayBg = Color(0xFFEAF4F1);
+  static const Color accent = Color(0xFF0F766E);
+  static const Color accent50 = Color(0x770F766E);
+  static const Color accent80 = Color(0xAA0F766E);
   static const Color canvasColor = Color(0xFF212121);
   static const Color border = Color(0xFFCCCCCC);
-  static const Color idColor = Color(0xFF00B6F0);
+  static const Color idColor = Color(0xFF0D9488);
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
   static const Color cmIdColor = Color(0xFF21790B);
   static const Color dark = Colors.black87;
-  static const Color button = Color(0xFF2C8CFF);
+  static const Color button = Color(0xFF0F766E);
   static const Color hoverBorder = Color(0xFF999999);
 
   // ListTile
@@ -373,8 +373,8 @@ class MyTheme {
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
     brightness: Brightness.light,
-    hoverColor: Color.fromARGB(255, 224, 224, 224),
-    scaffoldBackgroundColor: Colors.white,
+    hoverColor: Color.fromARGB(255, 224, 242, 238),
+    scaffoldBackgroundColor: Color(0xFFF8FBFA),
     dialogBackgroundColor: Colors.white,
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
@@ -452,7 +452,7 @@ class MyTheme {
         style:
             MenuStyle(backgroundColor: MaterialStatePropertyAll(Colors.white))),
     colorScheme: ColorScheme.light(
-        primary: Colors.blue, secondary: accent, background: grayBg),
+        primary: accent, secondary: Color(0xFFD99A1E), background: grayBg),
     popupMenuTheme: PopupMenuThemeData(
         color: Colors.white,
         shape: RoundedRectangleBorder(
@@ -471,9 +471,9 @@ class MyTheme {
   static ThemeData darkTheme = ThemeData(
     useMaterial3: false,
     brightness: Brightness.dark,
-    hoverColor: Color.fromARGB(255, 45, 46, 53),
-    scaffoldBackgroundColor: Color(0xFF18191E),
-    dialogBackgroundColor: Color(0xFF18191E),
+    hoverColor: Color.fromARGB(255, 23, 53, 67),
+    scaffoldBackgroundColor: Color(0xFF0A1620),
+    dialogBackgroundColor: Color(0xFF0A1620),
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
@@ -483,14 +483,14 @@ class MyTheme {
         borderRadius: BorderRadius.circular(18.0),
         side: BorderSide(
           width: 1,
-          color: Color(0xFF24252B),
+          color: Color(0xFF12242F),
         ),
       ),
     ),
     scrollbarTheme: scrollbarThemeDark,
     inputDecorationTheme: (isDesktop || isWebDesktop)
         ? InputDecorationTheme(
-            fillColor: Color(0xFF24252B),
+            fillColor: Color(0xFF12242F),
             filled: true,
             isDense: true,
             border: OutlineInputBorder(
@@ -509,7 +509,7 @@ class MyTheme {
         color: accent80,
       ),
     ),
-    cardColor: Color(0xFF24252B),
+    cardColor: Color(0xFF12242F),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
       labelColor: Colors.white70,
@@ -543,7 +543,7 @@ class MyTheme {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        backgroundColor: Color(0xFF24252B),
+        backgroundColor: Color(0xFF12242F),
         side: BorderSide(color: Colors.white12, width: 0.5),
         disabledForegroundColor: Colors.white70,
         foregroundColor: Colors.white70,
@@ -558,11 +558,11 @@ class MyTheme {
     listTileTheme: listTileTheme,
     menuBarTheme: MenuBarThemeData(
         style: MenuStyle(
-            backgroundColor: MaterialStatePropertyAll(Color(0xFF121212)))),
+            backgroundColor: MaterialStatePropertyAll(Color(0xFF0B1D28)))),
     colorScheme: ColorScheme.dark(
-      primary: Colors.blue,
+      primary: Color(0xFF14B8A6),
       secondary: accent,
-      background: Color(0xFF24252B),
+      background: Color(0xFF0A1620),
     ),
     popupMenuTheme: PopupMenuThemeData(
         shape: RoundedRectangleBorder(
@@ -1603,9 +1603,53 @@ Future<void> initGlobalFFI() async {
   Get.put<FFI>(_globalFFI, permanent: true);
 }
 
+const _toAlignUiZh = <String, String>{
+  'powered_by_me': 'ToAlign 远程协助',
+  'About RustDesk': '关于 ToAlign',
+  'RustDesk storage': 'ToAlign 存储',
+  'Keep RustDesk background service': '保持 ToAlign 后台服务',
+  'Your Desktop': '本机协助',
+  'desk_tip': '将下方本机 ID 和临时访问密码提供给我方支持人员，即可请求远程协助。',
+  'Control Remote Desktop': '连接到待协助的电脑',
+  'Enter Remote ID': '输入对方的 ToAlign ID',
+  'One-time Password': '临时访问密码',
+  'setup_server_tip': 'ToAlign 私有中继已就绪 · 加密连接',
+  'empty_recent_tip': '暂无协助记录，输入 ToAlign ID 开始连接',
+};
+
+const _toAlignUiEn = <String, String>{
+  'powered_by_me': 'ToAlign Remote Assist',
+  'About RustDesk': 'About ToAlign',
+  'RustDesk storage': 'ToAlign storage',
+  'Keep RustDesk background service': 'Keep ToAlign background service',
+  'Your Desktop': 'Assist this computer',
+  'desk_tip':
+      'Share the local ID and temporary access code below with your ToAlign support agent to request remote assistance.',
+  'Control Remote Desktop': 'Connect to a computer',
+  'Enter Remote ID': "Enter the other device's ToAlign ID",
+  'One-time Password': 'Temporary access code',
+  'setup_server_tip': 'ToAlign private relay ready · Encrypted connection',
+  'empty_recent_tip': 'No recent sessions. Enter a ToAlign ID to get started.',
+};
+
 String translate(String name) {
   if (name.startsWith('Failed to') && name.contains(': ')) {
     return name.split(': ').map((x) => translate(x)).join(': ');
+  }
+  // ToAlign-B is the controlled side distributed to overseas customers.
+  // Its Dart-side skin must use English regardless of the Windows display locale.
+  if (bind.mainGetAppNameSync() == 'ToAlign-B') {
+    if (_toAlignUiEn.containsKey(name)) {
+      return _toAlignUiEn[name]!;
+    }
+    return platformFFI.translate(name, 'en');
+  }
+  final lc = localeName.toLowerCase();
+  if (lc.startsWith('zh') && _toAlignUiZh.containsKey(name)) {
+    return _toAlignUiZh[name]!;
+  }
+  if (lc.startsWith('en') && _toAlignUiEn.containsKey(name)) {
+    return _toAlignUiEn[name]!;
   }
   return platformFFI.translate(name, localeName);
 }
@@ -3771,27 +3815,9 @@ Color? disabledTextColor(BuildContext context, bool enabled) {
 }
 
 Widget loadPowered(BuildContext context) {
-  if (bind.mainGetBuildinOption(key: "hide-powered-by-me") == 'Y') {
-    return SizedBox.shrink();
-  }
-  return MouseRegion(
-    cursor: SystemMouseCursors.click,
-    child: GestureDetector(
-      onTap: () {
-        launchUrl(Uri.parse('https://rustdesk.com'));
-      },
-      child: Opacity(
-          opacity: 0.5,
-          child: Text(
-            translate("powered_by_me"),
-            overflow: TextOverflow.clip,
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(fontSize: 9, decoration: TextDecoration.underline),
-          )),
-    ),
-  ).marginOnly(top: 6);
+  // ToAlign 主界面不显示上游的“Powered by RustDesk”页脚；AGPL 许可、
+  // NOTICE 与法律归属仍随发行包和许可证界面保留。
+  return const SizedBox.shrink();
 }
 
 const _kDefaultLogoAsset = 'assets/logo.png';
