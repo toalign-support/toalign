@@ -744,10 +744,10 @@ impl InvokeUiSession for FlutterHandler {
     }
 
     fn set_connection_type(&self, is_secured: bool, direct: bool, stream_type: &str) {
+        // Recorded while the MCP server is off as well. Otherwise a session opened then has no
+        // record once the server is on, and only its window would refuse an unverified peer.
         #[cfg(not(any(target_os = "android", target_os = "ios")))]
-        if crate::flutter_mcp::enabled() {
-            crate::flutter_mcp::set_connection_verified(&self.mcp, is_secured);
-        }
+        crate::flutter_mcp::set_connection_verified(&self.mcp, is_secured);
         self.push_event(
             "connection_ready",
             &[

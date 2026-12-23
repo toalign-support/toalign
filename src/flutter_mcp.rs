@@ -32,7 +32,8 @@ static ENABLED: AtomicBool = AtomicBool::new(false);
 
 /// Whether the MCP server was started in this process. Every hook in existing
 /// code checks this first, so with the server off each path is the one it was
-/// before, at the cost of this load.
+/// before, at the cost of this load. The one exception is the record of
+/// whether a connection is verified, which `set_connection_type` always keeps.
 pub fn enabled() -> bool {
     ENABLED.load(Ordering::Relaxed)
 }
