@@ -1,0 +1,109 @@
+name: SignPath - sign own Windows installer
+
+# Manual release action. SignPath Foundation requires every signing request to
+# be approved manually by the project maintainer. This workflow never publishes
+# an asset by itself: after SignPath returns the signed installer, a maintainer
+# verifies the Authenticode signature and attaches it to a GitHub Release.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing GitHub Release tag containing our unsigned installer
+        required: true
+        default: v1.5.5-toalign.1
+        type: string
+      expected_sha256:
+        description: Expected SHA-256 of the unsigned installer (uppercase hex)
+        required: true
+        default: 7783DCB3E6FBA4B94DD84A14C32A116AF41BDB02F55D10BB0B8C18D40C6E4C6B
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sign-our-installer:
+    # GitHub repository variables are configured only after SignPath Foundation
+    # approves the project and gives us organization/project/policy slugs.
+    if: >-
+      vars.SIGNPATH_ORGANIZATION_ID != '' &&
+      vars.SIGNPATH_PROJECT_SLUG != '' &&
+      vars.SIGNPATH_SIGNING_POLICY_SLUG != ''
+    runs-on: windows-latest
+    steps:
+      - name: Download our own released unsigned installer
+        id: unsigned
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force -Path incoming | Out-Null
+          gh release download "${{ inputs.release_tag }}" `
+            --repo "${{ github.repository }}" `
+            --pattern "ToAlign-B-Setup-*.exe" `
+            --dir incoming
+          $files = @(Get-ChildItem -LiteralPath incoming -File -Filter 'ToAlign-B-Setup-*.exe')
+          if ($files.Count -ne 1) { throw "Expected exactly one ToAlign-B installer" }
+          $hash = (Get-FileHash -LiteralPath $files[0].FullName -Algorithm SHA256).Hash.ToUpperInvariant()
+          $expected = "${{ inputs.expected_sha256 }}".ToUpperInvariant()
+          if ($hash -ne $expected) {
+            throw "Unsigned installer SHA-256 mismatch: $hash != $expected"
+          }
+          Write-Host "ToAlign-B artifact SHA-256: $hash"
+          "path=$($files[0].FullName)" >> $env:GITHUB_OUTPUT
+
+      - name: Store unsigned artifact as GitHub Actions artifact
+        id: upload-unsigned-artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned-ToAlign-B-installer
+          path: ${{ steps.unsigned.outputs.path }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Submit signing request to SignPath Foundation
+        id: sign
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned-artifact.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 7200
+          skip-decompress: true
+          output-artifact-directory: signed-out
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Verify returned Authenticode signature
+        id: verify
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -LiteralPath signed-out -Recurse -File -Filter 'ToAlign-B-Setup-*.exe')
+          if ($files.Count -ne 1) { throw "Expected one signed ToAlign-B installer" }
+          $sig = Get-AuthenticodeSignature -LiteralPath $files[0].FullName
+          if ($sig.Status -ne 'Valid') { throw "Authenticode status is $($sig.Status)" }
+          $signedHash = (Get-FileHash -LiteralPath $files[0].FullName -Algorithm SHA256).Hash.ToUpperInvariant()
+          if ($signedHash -eq "${{ inputs.expected_sha256 }}".ToUpperInvariant()) {
+            throw "Returned file is identical to the unsigned input"
+          }
+          Write-Host "Publisher: $($sig.SignerCertificate.Subject)"
+          Write-Host "SHA-256: $signedHash"
+          $files[0].FullName | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+        # The SignPath action writes waiting/failure details to its log. On a
+        # valid signature this step passes, then the signed exe is available as
+        # the signed-ToAlign-B-installer Actions artifact for manual review.
+
+      - name: Upload verified signed installer (not auto-published)
+        uses: actions/upload-artifact@v7
+        with:
+          name: signed-ToAlign-B-installer
+          path: signed-out/ToAlign-B-Setup-*.exe
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
